@@ -7,7 +7,7 @@
 <title>Crusty Maps</title>
 <link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{background:#101820;color:#f4f7f9;overflow:hidden}#map{position:absolute;inset:0}.top{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:9px;align-items:center}.brand{font-weight:850;letter-spacing:-.7px;background:#101820ed;padding:13px 15px;border-radius:15px;box-shadow:0 4px 22px #0005;white-space:nowrap}.search{flex:1;display:flex;background:#fff;color:#18232b;border-radius:15px;overflow:hidden;box-shadow:0 4px 22px #0005}.search input{width:100%;min-width:0;border:0;padding:14px;background:transparent;color:#18232b;font-size:15px;outline:0}.search button{border:0;background:#d9f36a;color:#15202a;font-weight:800;padding:0 15px;cursor:pointer}.tools{position:absolute;z-index:3;right:14px;top:85px;display:grid;gap:8px}.tool{width:46px;height:46px;border:0;border-radius:14px;background:#1e303b;color:#fff;font-size:17px;cursor:pointer;box-shadow:0 3px 16px #0005}.panel{position:absolute;z-index:3;left:14px;bottom:max(14px,env(safe-area-inset-bottom));width:min(350px,calc(100% - 28px));background:#101820ed;border:1px solid #ffffff20;border-radius:18px;padding:15px;box-shadow:0 8px 30px #0006;backdrop-filter:blur(14px)}.panel h2{font-size:15px;margin:0 0 7px}.panel p{font-size:12px;line-height:1.5;color:#b9c6cd;margin:0}.status{color:#d9f36a!important;margin-top:9px!important}.results{position:absolute;z-index:4;top:75px;left:clamp(14px,20vw,230px);width:min(430px,calc(100% - 28px));max-height:45vh;overflow:auto;background:#101820f5;border-radius:14px;display:none;box-shadow:0 8px 30px #0007}.result{padding:12px 14px;border-bottom:1px solid #ffffff18;cursor:pointer}.result:hover{background:#ffffff12}.result b{display:block;font-size:13px}.result small{color:#aebdc5}.maplibregl-ctrl-group{border-radius:12px!important;overflow:hidden}.maplibregl-ctrl button{width:34px;height:34px}@media(max-width:600px){.brand{padding:12px;font-size:14px}.top{gap:6px}.search input{font-size:14px;padding:12px}.search button{padding:0 12px}.panel{width:calc(100% - 28px)}}
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{background:#101820;color:#f4f7f9;overflow:hidden}#map{position:absolute;inset:0}.top{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:9px;align-items:center}.brand{font-weight:850;letter-spacing:-.7px;background:#101820ed;padding:13px 15px;border-radius:15px;box-shadow:0 4px 22px #0005;white-space:nowrap}.search{flex:1;display:flex;background:#fff;color:#18232b;border-radius:15px;overflow:hidden;box-shadow:0 4px 22px #0005}.search input{width:100%;min-width:0;border:0;padding:14px;background:transparent;color:#18232b;font-size:15px;outline:0}.search button{border:0;background:#d9f36a;color:#15202a;font-weight:800;padding:0 15px;cursor:pointer}.tools{position:absolute;z-index:3;right:14px;top:85px;display:grid;gap:8px}.tool{width:46px;height:46px;border:0;border-radius:14px;background:#1e303b;color:#fff;font-size:17px;cursor:pointer;box-shadow:0 3px 16px #0005}.panel{position:absolute;z-index:3;left:14px;bottom:max(14px,env(safe-area-inset-bottom));width:min(350px,calc(100% - 28px));background:#101820ed;border:1px solid #ffffff20;border-radius:18px;padding:15px;box-shadow:0 8px 30px #0006;backdrop-filter:blur(14px)}.panel h2{font-size:15px;margin:0 0 7px}.panel p{font-size:12px;line-height:1.5;color:#b9c6cd;margin:0}.status{color:#d9f36a!important;margin-top:9px!important}#weather-panel{position:absolute;z-index:3;top:85px;left:14px;width:min(330px,calc(100% - 28px));max-height:48vh;overflow:auto;background:#101820ed;border:1px solid #ffffff24;border-radius:18px;padding:16px;box-shadow:0 8px 30px #0006;backdrop-filter:blur(14px)}#weather-panel h2{font-size:15px;margin:0 0 8px}#weather-panel p{font-size:12px;line-height:1.5;color:#c1cbd1;margin:7px 0}.weather-temp{font-size:30px!important;font-weight:800;color:#d9f36a!important}.weather-error{color:#ff9c9c!important}.results{position:absolute;z-index:4;top:75px;left:clamp(14px,20vw,230px);width:min(430px,calc(100% - 28px));max-height:45vh;overflow:auto;background:#101820f5;border-radius:14px;display:none;box-shadow:0 8px 30px #0007}.result{padding:12px 14px;border-bottom:1px solid #ffffff18;cursor:pointer}.result:hover{background:#ffffff12}.result b{display:block;font-size:13px}.result small{color:#aebdc5}.maplibregl-ctrl-group{border-radius:12px!important;overflow:hidden}.maplibregl-ctrl button{width:34px;height:34px}@media(max-width:600px){#weather-panel{top:82px;left:10px;width:min(300px,calc(100% - 20px));max-height:38vh}.brand{padding:12px;font-size:14px}.top{gap:6px}.search input{font-size:14px;padding:12px}.search button{padding:0 12px}.panel{width:calc(100% - 28px)}}
 </style>
 </head>
 <body>
@@ -19,7 +19,7 @@
 <button class="tool" id="zoomIn" title="Zoom in">＋</button>
 <button class="tool" id="zoomOut" title="Zoom out">－</button>
 </div>
-<div class="results" id="results"></div>
+<div class="results" id="results"></div><section id="weather-panel"><h2>☁️ Local weather</h2><p>Tap the map, search for a place, or use your location to load the National Weather Service forecast.</p><div id="weather-details"></div></section>
 <section class="panel"><h2>Explore the world</h2><p>Search an address or place, find nearby points of interest, or tap the location button.</p><p class="status" id="status">Loading open map data…</p></section>
 <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
 <script>
@@ -32,9 +32,45 @@ document.getElementById('zoomOut').onclick=()=>map.zoomOut();
 let markers=[];
 function clearMarkers(){markers.forEach(m=>m.remove());markers=[]}
 function addMarker(lng,lat,title){const m=new maplibregl.Marker({color:'#d9f36a'}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:24}).setText(title||'Place')).addTo(map);markers.push(m)}
-document.getElementById('loc').onclick=()=>{if(!navigator.geolocation){status.textContent='Location is unavailable in this browser';return}status.textContent='Finding your location…';navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.longitude,p.coords.latitude];map.flyTo({center:c,zoom:15});clearMarkers();addMarker(c[0],c[1],'Your location');status.textContent='Showing your location'},()=>status.textContent='Location permission was not granted')};
+const weatherDetails=document.getElementById('weather-details');
+async function fetchWeather(lat,lon,label){
+  weatherDetails.textContent='Loading National Weather Service forecast…';
+  clearMarkers();addMarker(lon,lat,label||'Selected location');
+  try {
+    const point=await fetch('https://api.weather.gov/points/'+lat.toFixed(4)+','+lon.toFixed(4));
+    if(!point.ok) throw new Error('NWS forecast is unavailable for this location (the service mainly covers the United States).');
+    const pointData=await point.json();
+    const forecastUrl=pointData.properties.forecast;
+    const response=await fetch(forecastUrl);
+    if(!response.ok) throw new Error('Could not retrieve the forecast right now.');
+    const data=await response.json();
+    const periods=data.properties.periods.slice(0,3);
+    weatherDetails.replaceChildren();
+    periods.forEach((period,index)=>{
+      const card=document.createElement('div');
+      const heading=document.createElement('p');
+      const temp=document.createElement('p');
+      const summary=document.createElement('p');
+      const detail=document.createElement('p');
+      card.className='weather-period';
+      heading.textContent=period.name;
+      temp.textContent=index===0?period.temperature+'°'+period.temperatureUnit:'';
+      temp.className='weather-temp';
+      summary.textContent=period.shortForecast;
+      detail.textContent=period.detailedForecast;
+      card.append(heading,temp,summary,detail);
+      weatherDetails.append(card);
+    });
+  } catch(error) {
+    weatherDetails.textContent=error.message||'Weather service error.';
+    weatherDetails.className='weather-error';
+  }
+}
+map.on('click',event=>fetchWeather(event.lngLat.lat,event.lngLat.lng,'Selected map point'));
+
+document.getElementById('loc').onclick=()=>{if(!navigator.geolocation){status.textContent='Location is unavailable in this browser';return}status.textContent='Finding your location…';navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.longitude,p.coords.latitude];map.flyTo({center:c,zoom:15});fetchWeather(c[1],c[0],'Your location');status.textContent='Showing your location'},()=>status.textContent='Location permission was not granted')};
 async function search(q){if(!q.trim())return;status.textContent='Searching with Photon…';results.style.display='block';results.innerHTML='<div class="result">Searching…</div>';try{const r=await fetch('https://photon.komoot.io/api/?limit=8&q='+encodeURIComponent(q));if(!r.ok)throw Error('Search service unavailable');const d=await r.json();show((d.features||[]).map(f=>({name:f.properties.name||f.properties.city||f.properties.country||q,address:[f.properties.street,f.properties.city,f.properties.state,f.properties.country].filter(Boolean).join(', '),lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]})))}catch(e){results.innerHTML='<div class="result">Search failed. Please try again.</div>';status.textContent='Photon search is temporarily unavailable'}}
-function show(items){results.innerHTML='';items.forEach(p=>{if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))return;const el=document.createElement('div');el.className='result';const b=document.createElement('b'),s=document.createElement('small');b.textContent=p.name;s.textContent=p.address;el.append(b,s);el.onclick=()=>{map.flyTo({center:[p.lng,p.lat],zoom:15});clearMarkers();addMarker(p.lng,p.lat,p.name);results.style.display='none';status.textContent=p.name};results.append(el)});if(!results.children.length)results.innerHTML='<div class="result">No matching places found.</div>';status.textContent='Select a search result'}
+function show(items){results.innerHTML='';items.forEach(p=>{if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))return;const el=document.createElement('div');el.className='result';const b=document.createElement('b'),s=document.createElement('small');b.textContent=p.name;s.textContent=p.address;el.append(b,s);el.onclick=()=>{map.flyTo({center:[p.lng,p.lat],zoom:15});fetchWeather(p.lat,p.lng,p.name);results.style.display='none';status.textContent=p.name};results.append(el)});if(!results.children.length)results.innerHTML='<div class="result">No matching places found.</div>';status.textContent='Select a search result'}
 document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();search(document.getElementById('query').value)});
 document.getElementById('nearby').onclick=async()=>{const c=map.getCenter();status.textContent='Finding nearby places…';results.style.display='block';results.innerHTML='<div class="result">Loading nearby places…</div>';const q='[out:json][timeout:15];(node(around:1200,'+c.lat+','+c.lng+')[name];way(around:1200,'+c.lat+','+c.lng+')[name];relation(around:1200,'+c.lat+','+c.lng+')[name];);out center 35;';try{const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw Error();const d=await r.json();const items=(d.elements||[]).map(x=>({name:x.tags?.name||x.tags?.amenity||x.tags?.shop||'Nearby place',address:[x.tags?.['addr:street'],x.tags?.['addr:housenumber']].filter(Boolean).join(' '),lng:x.lon??x.center?.lon,lat:x.lat??x.center?.lat})).filter(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lng));show(items);status.textContent=items.length?'Nearby OpenStreetMap places':'No named places found nearby'}catch{results.innerHTML='<div class="result">Nearby search is busy. Try again in a moment.</div>';status.textContent='OpenStreetMap nearby search unavailable'}};
 document.addEventListener('click',e=>{if(!results.contains(e.target)&&!document.getElementById('search').contains(e.target)&&e.target.id!=='nearby')results.style.display='none'});
