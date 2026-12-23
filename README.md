@@ -50,7 +50,7 @@ These services are independent third parties. Availability, coverage, rate limit
 
 - NWS forecasts mainly cover the United States.
 - Satellite imagery is a separate imagery layer and may have different terms and update frequency than the base map.
-- The globe is a 3D projection; it is not a photorealistic 3D Earth.
+- The globe is a 3D projection; it is not a photorealistic 3D Earth. The free 3D city view extrudes real mapped building footprints using available height data; it is not photographic 3D scanning, and building coverage/heights vary by location.
 - Terrain and building data depend on external tile coverage and zoom level.
 - Panoramax imagery is not available everywhere.
 - Weather radar is provided by RainViewer and may be limited by current API policy, available frames, and maximum zoom.
@@ -71,13 +71,12 @@ npx vercel dev
 ## New map and place-detail features
 
 - Maptoolkit vector basemaps are available for the main street map, dark view, and hiking view. The Maptoolkit and OpenStreetMap credits remain visible on the map.
-- CesiumJS can switch to Google Photorealistic 3D Tiles. The browser asks for a Google Maps Platform API key when this mode is enabled; the key is used in the tile URL and is not saved by the app.
+- Free 3D city buildings use OpenFreeMap vector tiles and OpenStreetMap building-height data, rendered directly by MapLibre GL JS. No Google API key or billing account is required.
 - Selecting a visible building polygon opens a details panel. It combines feature properties with nearby OpenStreetMap tags and looks for a matching community image in Wikimedia Commons.
 - The details panel can show a place name, address, phone number, website, opening hours, category, and photo when those fields exist in the open data.
 
 ### Important setup and coverage notes
 
-- Google Photorealistic 3D Tiles requires a valid Google Maps Platform API key with the appropriate 3D Tiles API enabled, billing configured, and applicable usage restrictions. Do not commit a private/restricted key into the repository. For a public deployment, restrict the key to the deployed website's allowed referrers.
 - Maptoolkit's community basemap service is intended for public-facing front-end use and requires visible Maptoolkit and OpenStreetMap attribution. Its community service is best-effort.
 - Building details depend on map style feature data and OpenStreetMap coverage. Many buildings do not have phone numbers, websites, or photos. The app does not invent missing information.
 - Wikimedia Commons search may return no photo or an image that is not a verified photograph of the selected building; treat photos as community media rather than guaranteed property imagery.
