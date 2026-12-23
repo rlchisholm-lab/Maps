@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101820"><title>Crusty Maps</title>
+<meta name="theme-color" content="#ffffff"><title>Crusty Maps</title>
 <link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet">
 <style>
-:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark}*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{overflow:hidden;background:#101820;color:#f4f7f9}#map{position:absolute;inset:0}.place-card{position:absolute;z-index:12;right:12px;top:72px;bottom:12px;width:min(390px,calc(100% - 24px));overflow:auto;background:#101820f5;border:1px solid #ffffff2b;border-radius:18px;box-shadow:0 12px 40px #0009;display:none;backdrop-filter:blur(16px)}.place-card.open{display:block}.place-head{position:sticky;top:0;background:#101820f5;padding:14px;border-bottom:1px solid #ffffff20;z-index:1}.place-head h2{font-size:18px;margin:0 36px 4px 0}.place-head p,.place-body p{font-size:12px;color:#bac7ce;line-height:1.45;margin:5px 0}.place-close{position:absolute;right:12px;top:10px;border:0;border-radius:10px;padding:8px 11px;background:#293944;color:white}.place-body{padding:14px}.place-body a{color:#d9f36a}.place-photo{width:100%;height:170px;object-fit:cover;border-radius:12px;margin:5px 0 10px}.place-section{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#d9f36a;margin:15px 0 5px}.place-row{padding:8px 0;border-bottom:1px solid #ffffff15;font-size:12px;overflow-wrap:anywhere}.maptoolkit-credit{position:absolute;z-index:4;left:12px;bottom:12px;background:#101820e8;border-radius:8px;padding:3px 8px;font-size:24px;font-weight:850;pointer-events:auto}.maptoolkit-credit a{color:#fff;text-decoration:none}
+:root{font-family:Arial,Helvetica,sans-serif;color-scheme:light}*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{overflow:hidden;background:#101820;color:#f4f7f9}#map{position:absolute;inset:0}.place-card{position:absolute;z-index:12;right:12px;top:72px;bottom:12px;width:min(390px,calc(100% - 24px));overflow:auto;background:#101820f5;border:1px solid #ffffff2b;border-radius:18px;box-shadow:0 12px 40px #0009;display:none;backdrop-filter:blur(16px)}.place-card.open{display:block}.place-head{position:sticky;top:0;background:#101820f5;padding:14px;border-bottom:1px solid #ffffff20;z-index:1}.place-head h2{font-size:18px;margin:0 36px 4px 0}.place-head p,.place-body p{font-size:12px;color:#bac7ce;line-height:1.45;margin:5px 0}.place-close{position:absolute;right:12px;top:10px;border:0;border-radius:10px;padding:8px 11px;background:#293944;color:white}.place-body{padding:14px}.place-body a{color:#d9f36a}.place-photo{width:100%;height:170px;object-fit:cover;border-radius:12px;margin:5px 0 10px}.place-section{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#d9f36a;margin:15px 0 5px}.place-row{padding:8px 0;border-bottom:1px solid #ffffff15;font-size:12px;overflow-wrap:anywhere}.maptoolkit-credit{position:absolute;z-index:4;left:12px;bottom:12px;background:#101820e8;border-radius:8px;padding:3px 8px;font-size:24px;font-weight:850;pointer-events:auto}.maptoolkit-credit a{color:#fff;text-decoration:none}
 .top{position:absolute;z-index:5;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:8px;align-items:center}.brand,.menu-btn{background:#101820ed;border:1px solid #ffffff20;color:#fff;border-radius:14px;box-shadow:0 4px 18px #0005}.brand{padding:12px 14px;font-weight:850;white-space:nowrap;letter-spacing:-.5px}.menu-btn{width:44px;height:44px;font-size:20px}.search{display:flex;flex:1;min-width:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #0005}.search input{width:100%;min-width:0;border:0;padding:13px;color:#17222a;background:white;font-size:14px;outline:0}.search button{border:0;background:#d9f36a;color:#17222a;font-weight:800;padding:0 14px}
 .tools{position:absolute;z-index:4;right:12px;top:72px;display:grid;gap:7px}.tool{width:43px;height:43px;border:1px solid #ffffff20;border-radius:13px;background:#101820ed;color:white;font-size:17px;box-shadow:0 3px 14px #0005;cursor:pointer}
 .drawer{position:absolute;z-index:8;top:66px;left:12px;width:min(300px,calc(100% - 24px));max-height:calc(100vh - 100px);overflow:auto;padding:14px;background:#101820f2;border:1px solid #ffffff24;border-radius:18px;box-shadow:0 10px 35px #0008;backdrop-filter:blur(16px);display:none}.drawer.open{display:block}.drawer h3{margin:2px 0 10px;font-size:14px}.drawer button{width:100%;text-align:left;border:1px solid #ffffff15;background:#1c2b34;color:#f5f7f8;border-radius:11px;padding:10px 11px;margin:4px 0;font-size:13px}.drawer button.active{background:#d9f36a;color:#17222a;font-weight:800}.drawer .group-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9babb4;margin:13px 0 5px}
@@ -13,6 +13,31 @@
 .results{position:absolute;z-index:7;top:68px;left:clamp(12px,18vw,220px);width:min(430px,calc(100% - 24px));max-height:42vh;overflow:auto;background:#101820f5;border-radius:14px;display:none;box-shadow:0 8px 30px #0008}.result{padding:11px 13px;border-bottom:1px solid #ffffff18;cursor:pointer}.result b{display:block;font-size:13px}.result small{color:#aebdc5;font-size:11px}
 .widget{position:absolute;z-index:4;top:70px;left:12px;width:min(320px,calc(100% - 24px));max-height:48vh;overflow:auto;background:#101820ed;border:1px solid #ffffff24;border-radius:17px;padding:14px;box-shadow:0 8px 30px #0007;backdrop-filter:blur(14px);display:none}.widget.open{display:block}.widget h3{font-size:14px;margin:0 0 8px}.widget p{font-size:12px;line-height:1.45;color:#c4cfd4;margin:7px 0}.widget button{background:#d9f36a;color:#17222a;border:0;border-radius:9px;padding:8px 10px;font-weight:750;margin:4px 3px 4px 0}.widget .muted{color:#9babb4}.weather-temp{font-size:28px!important;font-weight:850;color:#d9f36a!important}.saved-item{padding:8px;border-bottom:1px solid #ffffff18;cursor:pointer;font-size:12px}.maplibregl-ctrl-group{border-radius:12px!important;overflow:hidden}.maplibregl-ctrl button{width:34px;height:34px}
 @media(max-width:620px){.brand{font-size:12px;padding:12px 9px}.top{gap:5px}.search input{padding:12px 9px;font-size:13px}.search button{padding:0 10px}.tools{top:68px;right:9px}.tool{width:40px;height:40px}.widget{top:65px;left:9px;max-height:40vh}.panel{left:9px;width:calc(100% - 18px);max-height:23vh}.drawer{left:9px}}
+
+/* Simple, familiar light map interface */
+:root{color-scheme:light;color:#202124}
+body{background:#fff;color:#202124}
+.brand,.menu-btn,.tool,.drawer,.panel,.widget,.place-card,.results{background:#fff;color:#202124;border:1px solid #dadce0;box-shadow:0 2px 8px #0002;backdrop-filter:none}
+.brand{font-weight:700}
+.search{border:1px solid #dadce0;box-shadow:0 2px 8px #0002}
+.search button,.widget button,.drawer button.active{background:#1a73e8;color:#fff}
+.search input{color:#202124}
+.drawer button{background:#f8f9fa;color:#202124;border:1px solid #dadce0}
+.drawer .group-label,.panel p,.widget p,.place-head p,.place-body p,.results small{color:#5f6368}
+.panel .status{color:#188038!important}
+.panel{max-height:25vh}
+.place-head{background:#fff;border-bottom:1px solid #dadce0}
+.place-close{background:#f1f3f4;color:#202124}
+.place-section{color:#1a73e8}
+.place-row{border-bottom:1px solid #eee}
+.place-body a{color:#1a73e8}
+.tool{border-radius:8px}
+.menu-btn{border-radius:8px}
+.brand{border-radius:8px}
+.search{border-radius:8px}
+.search input{border-radius:8px}
+.search button{background:#1a73e8;color:#fff}
+@media(max-width:620px){.brand{font-size:12px}}
 </style>
 </head>
 <body>
@@ -35,9 +60,9 @@
 <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
 <script>
 const $=id=>document.getElementById(id),status=$('status'),results=$('results'),drawer=$('drawer'),widget=$('widget'),widgetTitle=$('widget-title'),widgetContent=$('widget-content');
-const map=new maplibregl.Map({container:'map',style:'https://styles.maptoolkit.org/maptoolkit.json',center:[-98.5,39.8],zoom:3.5,projection:{type:'globe'},maxPitch:85,antialias:true,attributionControl:true});
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-98.5,39.8],zoom:3.5,projection:{type:'mercator'},maxPitch:60,antialias:true,attributionControl:true});
 map.addControl(new maplibregl.NavigationControl({showCompass:true}),'bottom-right');
-map.on('load',()=>{status.textContent='Ready · OpenStreetMap data';try{map.setProjection({type:'globe'})}catch(e){}});
+map.on('load',()=>{status.textContent='Ready';map.easeTo({pitch:0,bearing:0,duration:0})});
 let markers=[],overlays=[],measureMode=false,measurePoints=[],satellite=false,terrain=false,buildings=false,states=false,radar=false,issTimer=null,issMarker=null;
 function clearMarkers(){markers.forEach(m=>m.remove());markers=[]}
 function addMarker(lng,lat,title,color='#d9f36a'){const m=new maplibregl.Marker({color}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:24}).setText(title||'Place')).addTo(map);markers.push(m);return m}
@@ -101,7 +126,7 @@ async function openBuildingDetails(feature,point){
  '<p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+point.lat+'&mlon='+point.lng+'#map=19/'+point.lat+'/'+point.lng+'">Open in OpenStreetMap ↗</a></p>';
 }
 
-const actions={globe:()=>{map.setProjection({type:'globe'});map.easeTo({pitch:0});setStatus('3D globe view')},maptoolkit:()=>setMaptoolkitStyle('maptoolkit'),maptoolkitdark:()=>setMaptoolkitStyle('dark'),maptoolkithike:()=>setMaptoolkitStyle('hiking'),flat:()=>{map.setProjection({type:'mercator'});map.easeTo({pitch:0});setStatus('Flat map view')},terrain:toggleTerrain,buildings:addBuildings,satellite:toggleSatellite,dark:()=>{map.setStyle('https://tiles.openfreemap.org/styles/dark');setStatus('Dark map style loading')},states:toggleStates,weather:()=>loadWeather(map.getCenter().lat,map.getCenter().lng),radar:radarToggle,earthquakes,iss:trackISS,wiki,street:streetView,nearby,measure:()=>window.resetMeasure(),save:savePlace,saved:savedPlaces,clear:clearOverlays};
+const actions={globe:()=>{map.setProjection({type:'mercator'});map.easeTo({pitch:0,bearing:0});setStatus('Standard map view')},maptoolkit:()=>setMaptoolkitStyle('maptoolkit'),maptoolkitdark:()=>setMaptoolkitStyle('dark'),maptoolkithike:()=>setMaptoolkitStyle('hiking'),flat:()=>{map.setProjection({type:'mercator'});map.easeTo({pitch:0,bearing:0});setStatus('Standard map view')},terrain:()=>{map.setTerrain(null);map.easeTo({pitch:0,bearing:0});setStatus('Standard map view')},buildings:()=>{if(map.getLayer('crusty-3d-buildings'))map.removeLayer('crusty-3d-buildings');buildings=false;map.easeTo({pitch:0,bearing:0});setStatus('Standard map view')},satellite:toggleSatellite,dark:()=>setMaptoolkitStyle('maptoolkit'),states:toggleStates,weather:()=>loadWeather(map.getCenter().lat,map.getCenter().lng),radar:radarToggle,earthquakes,iss:trackISS,wiki,street:streetView,nearby,measure:()=>window.resetMeasure(),save:savePlace,saved:savedPlaces,clear:clearOverlays};
 document.getElementById('placeClose').onclick=()=>document.getElementById('placeCard').classList.remove('open');
 drawer.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const action=b.dataset.action;toggleDrawer(false);actions[action]?.()});
 </script>
