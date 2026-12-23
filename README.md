@@ -1,33 +1,62 @@
 # Crusty Maps
 
-A mobile-friendly map app built without Google APIs or Google API keys.
+A Google-API-free interactive map project built with MapLibre GL JS and open geographic data.
 
-## Features
+## Current features
 
-- Interactive maps with MapLibre GL JS and OpenFreeMap map tiles/styles.
-- Place and address search using Photon.
-- Nearby named places using OpenStreetMap data through Overpass API.
-- Optional browser geolocation, only after the visitor taps the location button.
-- Responsive layout for phones, tablets, and desktop.
+- Responsive search interface using Photon (OpenStreetMap-based geocoding).
+- OpenFreeMap vector map styles with MapLibre GL JS.
+- Globe projection and flat Mercator map modes.
+- Optional 3D terrain using MapLibre demo elevation tiles.
+- Optional 3D building extrusions where the active vector style exposes compatible building data.
+- Esri World Imagery satellite layer.
+- Optional US state boundary outlines.
+- Browser geolocation, requested only after the visitor taps the location control.
+- National Weather Service point forecasts for supported US locations.
+- Recent radar overlay using RainViewer's public radar tile feed (availability and zoom are limited).
+- USGS past-day earthquake feed.
+- Live International Space Station position from Where the ISS At.
+- Nearby OpenStreetMap points of interest through Overpass.
+- Nearby Wikipedia article discovery.
+- Panoramax street-level imagery entry point (coverage varies by area).
+- Distance measurement between two map points.
+- Saved places stored locally in the visitor's browser.
 
 ## Deploy to Vercel
 
 1. Import this GitHub repository into Vercel.
 2. Keep the project root at the repository root.
-3. Deploy. No Google account, Google API key, or Google billing setup is needed.
+3. Deploy. No Google account, Google API key, or Google billing setup is required.
 
-## Services used
+This project is a static frontend; no environment variables are required.
 
-- **MapLibre GL JS** — open-source map renderer.
-- **OpenFreeMap** — map style and vector tiles.
-- **Photon** — place/address search based on OpenStreetMap data.
-- **Overpass API** — nearby OpenStreetMap points of interest.
+## Data providers and attribution
 
-These are third-party services, so availability, rate limits, and usage policies apply. The app does not send requests to Google.
+- MapLibre GL JS — map rendering.
+- OpenFreeMap / OpenStreetMap contributors — vector map data and styles.
+- Photon — place and address search.
+- Overpass API — nearby OpenStreetMap features.
+- National Weather Service — US forecasts.
+- RainViewer — radar tiles. Please retain visible attribution to RainViewer; its public API is intended for personal, educational, and small community use.
+- USGS — earthquake feed.
+- Where the ISS At — ISS position.
+- Wikipedia — nearby article search.
+- Esri — satellite imagery.
+- Panoramax — community street-level imagery.
 
-## Current limitations
+These services are independent third parties. Availability, coverage, rate limits, and usage terms can change. Do not assume that every layer is available worldwide.
 
-This is an open-map alternative, not a full Google Maps/Earth replacement. Google Street View and Google's photorealistic 3D are not included. Satellite imagery and turn-by-turn routing are not currently implemented.
+## Notes and limitations
+
+- NWS forecasts mainly cover the United States.
+- Satellite imagery is a separate imagery layer and may have different terms and update frequency than the base map.
+- The globe is a 3D projection; it is not a photorealistic 3D Earth.
+- Terrain and building data depend on external tile coverage and zoom level.
+- Panoramax imagery is not available everywhere.
+- Weather radar is provided by RainViewer and may be limited by current API policy, available frames, and maximum zoom.
+- Saved places are stored in local browser storage and do not sync between devices.
+- The street-level imagery button opens Panoramax; it does not guarantee a photo at the selected coordinate.
+- The current build does not include turn-by-turn navigation, user accounts, cloud-synced bookmarks, or Google Street View.
 
 ## Local development
 
