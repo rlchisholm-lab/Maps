@@ -4,8 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101820"><title>Crusty Maps</title>
 <link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet">
+<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/cesiumjs/1.105/Build/Cesium/Widgets/widgets.css">
 <style>
-:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark}*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{overflow:hidden;background:#101820;color:#f4f7f9}#map{position:absolute;inset:0}
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark}*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{overflow:hidden;background:#101820;color:#f4f7f9}#map{position:absolute;inset:0}#cesiumContainer{position:absolute;inset:0;z-index:3;display:none;background:#05090e}#cesiumContainer.active{display:block}.place-card{position:absolute;z-index:12;right:12px;top:72px;bottom:12px;width:min(390px,calc(100% - 24px));overflow:auto;background:#101820f5;border:1px solid #ffffff2b;border-radius:18px;box-shadow:0 12px 40px #0009;display:none;backdrop-filter:blur(16px)}.place-card.open{display:block}.place-head{position:sticky;top:0;background:#101820f5;padding:14px;border-bottom:1px solid #ffffff20;z-index:1}.place-head h2{font-size:18px;margin:0 36px 4px 0}.place-head p,.place-body p{font-size:12px;color:#bac7ce;line-height:1.45;margin:5px 0}.place-close{position:absolute;right:12px;top:10px;border:0;border-radius:10px;padding:8px 11px;background:#293944;color:white}.place-body{padding:14px}.place-body a{color:#d9f36a}.place-photo{width:100%;height:170px;object-fit:cover;border-radius:12px;margin:5px 0 10px}.place-section{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#d9f36a;margin:15px 0 5px}.place-row{padding:8px 0;border-bottom:1px solid #ffffff15;font-size:12px;overflow-wrap:anywhere}.maptoolkit-credit{position:absolute;z-index:4;left:12px;bottom:12px;background:#101820e8;border-radius:8px;padding:3px 8px;font-size:24px;font-weight:850;pointer-events:auto}.maptoolkit-credit a{color:#fff;text-decoration:none}
 .top{position:absolute;z-index:5;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:8px;align-items:center}.brand,.menu-btn{background:#101820ed;border:1px solid #ffffff20;color:#fff;border-radius:14px;box-shadow:0 4px 18px #0005}.brand{padding:12px 14px;font-weight:850;white-space:nowrap;letter-spacing:-.5px}.menu-btn{width:44px;height:44px;font-size:20px}.search{display:flex;flex:1;min-width:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #0005}.search input{width:100%;min-width:0;border:0;padding:13px;color:#17222a;background:white;font-size:14px;outline:0}.search button{border:0;background:#d9f36a;color:#17222a;font-weight:800;padding:0 14px}
 .tools{position:absolute;z-index:4;right:12px;top:72px;display:grid;gap:7px}.tool{width:43px;height:43px;border:1px solid #ffffff20;border-radius:13px;background:#101820ed;color:white;font-size:17px;box-shadow:0 3px 14px #0005;cursor:pointer}
 .drawer{position:absolute;z-index:8;top:66px;left:12px;width:min(300px,calc(100% - 24px));max-height:calc(100vh - 100px);overflow:auto;padding:14px;background:#101820f2;border:1px solid #ffffff24;border-radius:18px;box-shadow:0 10px 35px #0008;backdrop-filter:blur(16px);display:none}.drawer.open{display:block}.drawer h3{margin:2px 0 10px;font-size:14px}.drawer button{width:100%;text-align:left;border:1px solid #ffffff15;background:#1c2b34;color:#f5f7f8;border-radius:11px;padding:10px 11px;margin:4px 0;font-size:13px}.drawer button.active{background:#d9f36a;color:#17222a;font-weight:800}.drawer .group-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9babb4;margin:13px 0 5px}
@@ -16,12 +17,12 @@
 </style>
 </head>
 <body>
-<div id="map"></div>
+<div id="map"></div><div id="cesiumContainer"></div><div class="maptoolkit-credit"><a href="https://maptoolkit.com/" target="_blank" rel="noopener">Maptoolkit</a></div><aside class="place-card" id="placeCard"><div class="place-head"><button class="place-close" id="placeClose">✕</button><h2 id="placeName">Place details</h2><p id="placeSub">Select a building</p></div><div class="place-body" id="placeBody"><p>Click a building to view available details.</p></div></aside>
 <header class="top"><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button><div class="brand">🦀 Crusty Maps</div><form class="search" id="search"><input id="query" placeholder="Search places, addresses…" autocomplete="off"><button>Go</button></form></header>
 <nav class="drawer" id="drawer">
 <h3>Crusty Maps tools</h3>
 <div class="group-label">Map view</div>
-<button data-action="globe">🌐 3D globe</button><button data-action="flat">🗺️ Flat map</button><button data-action="terrain">⛰️ 3D terrain</button><button data-action="buildings">🏙️ 3D buildings</button><button data-action="satellite">🛰️ Satellite imagery</button><button data-action="dark">🌙 Dark map style</button><button data-action="states">🇺🇸 State borders</button>
+<button data-action="globe">🌐 3D globe</button><button data-action="google3d">🌆 Google photorealistic 3D</button><button data-action="maptoolkit">🗺️ Maptoolkit street style</button><button data-action="maptoolkitdark">🌙 Maptoolkit dark style</button><button data-action="maptoolkithike">🥾 Maptoolkit hiking style</button><button data-action="flat">🗺️ Flat map</button><button data-action="terrain">⛰️ 3D terrain</button><button data-action="buildings">🏙️ 3D buildings</button><button data-action="satellite">🛰️ Satellite imagery</button><button data-action="dark">🌙 Dark map style</button><button data-action="states">🇺🇸 State borders</button>
 <div class="group-label">Explore</div>
 <button data-action="weather">☁️ Weather forecast</button><button data-action="radar">🌧️ Weather radar</button><button data-action="earthquakes">🌎 Earthquakes · past day</button><button data-action="iss">🛰️ Track the ISS</button><button data-action="wiki">📚 Nearby landmarks</button><button data-action="street">📷 Street-level imagery</button><button data-action="nearby">⌖ Nearby places</button>
 <div class="group-label">Personal tools</div>
@@ -35,10 +36,10 @@
 <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
 <script>
 const $=id=>document.getElementById(id),status=$('status'),results=$('results'),drawer=$('drawer'),widget=$('widget'),widgetTitle=$('widget-title'),widgetContent=$('widget-content');
-const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-98.5,39.8],zoom:3.5,projection:{type:'globe'},attributionControl:true});
+const map=new maplibregl.Map({container:'map',style:'https://styles.maptoolkit.org/maptoolkit.json',center:[-98.5,39.8],zoom:3.5,projection:{type:'globe'},attributionControl:true});
 map.addControl(new maplibregl.NavigationControl({showCompass:true}),'bottom-right');
 map.on('load',()=>{status.textContent='Ready · OpenStreetMap data';try{map.setProjection({type:'globe'})}catch(e){}});
-let markers=[],overlays=[],measureMode=false,measurePoints=[],satellite=false,terrain=false,buildings=false,states=false,radar=false,issTimer=null,issMarker=null;
+let cesiumViewer=null,google3dActive=false;let markers=[],overlays=[],measureMode=false,measurePoints=[],satellite=false,terrain=false,buildings=false,states=false,radar=false,issTimer=null,issMarker=null;
 function clearMarkers(){markers.forEach(m=>m.remove());markers=[]}
 function addMarker(lng,lat,title,color='#d9f36a'){const m=new maplibregl.Marker({color}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:24}).setText(title||'Place')).addTo(map);markers.push(m);return m}
 function showWidget(title,html){widgetTitle.textContent=title;widgetContent.innerHTML=html;widget.classList.add('open')}
@@ -53,7 +54,7 @@ async function search(q){if(!q.trim())return;results.style.display='block';resul
 $('search').addEventListener('submit',e=>{e.preventDefault();search($('query').value)});
 document.addEventListener('click',e=>{if(!results.contains(e.target)&&!$('search').contains(e.target))results.style.display='none'});
 async function loadWeather(lat,lon){showWidget('☁️ National Weather Service','<p>Loading forecast…</p>');try{const a=await fetch('https://api.weather.gov/points/'+lat.toFixed(4)+','+lon.toFixed(4));if(!a.ok)throw Error('NWS forecast coverage is primarily for the United States.');const p=await a.json();const b=await fetch(p.properties.forecast);if(!b.ok)throw Error('Forecast unavailable.');const d=await b.json();widgetContent.replaceChildren();d.properties.periods.slice(0,3).forEach((x,i)=>{const el=document.createElement('p');el.innerHTML='<b>'+escapeHTML(x.name)+'</b><br>'+(i===0?'<span class="weather-temp">'+escapeHTML(x.temperature)+'°'+escapeHTML(x.temperatureUnit)+'</span><br>':'')+escapeHTML(x.shortForecast)+'<br><span class="muted">'+escapeHTML(x.detailedForecast)+'</span>';widgetContent.append(el)})}catch(e){showWidget('☁️ Weather forecast','<p>'+escapeHTML(e.message)+'</p>')}}
-map.on('click',e=>{if(measureMode){measurePoints.push([e.lngLat.lng,e.lngLat.lat]);addMarker(e.lngLat.lng,e.lngLat.lat,'Measure point '+measurePoints.length,'#ffcf5a');if(measurePoints.length===2){const km=distance(measurePoints[0][1],measurePoints[0][0],measurePoints[1][1],measurePoints[1][0]);showWidget('📏 Distance measured','<p class="weather-temp">'+km.toFixed(2)+' km</p><p>'+ (km*0.621371).toFixed(2)+' miles</p><button onclick="window.resetMeasure()">Measure again</button>');measureMode=false;measurePoints=[]}}else loadWeather(e.lngLat.lat,e.lngLat.lng)});
+map.on('click',e=>{if(google3dActive)return;const hits=map.queryRenderedFeatures(e.point).filter(f=>f.geometry&&(f.geometry.type==='Polygon'||f.geometry.type==='MultiPolygon')).filter(f=>/building|structure/i.test((f.layer.id||'')+' '+(f.layer['source-layer']||'')));if(hits.length){openBuildingDetails(hits[0],e.lngLat);return}if(measureMode){measurePoints.push([e.lngLat.lng,e.lngLat.lat]);addMarker(e.lngLat.lng,e.lngLat.lat,'Measure point '+measurePoints.length,'#ffcf5a');if(measurePoints.length===2){const km=distance(measurePoints[0][1],measurePoints[0][0],measurePoints[1][1],measurePoints[1][0]);showWidget('📏 Distance measured','<p class="weather-temp">'+km.toFixed(2)+' km</p><p>'+ (km*0.621371).toFixed(2)+' miles</p><button onclick="window.resetMeasure()">Measure again</button>');measureMode=false;measurePoints=[]}}else loadWeather(e.lngLat.lat,e.lngLat.lng)});
 function distance(a,b,c,d){const r=Math.PI/180,dl=(c-a)*r,dn=(d-b)*r,x=Math.sin(dl/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 window.resetMeasure=()=>{measureMode=true;measurePoints=[];showWidget('📏 Measure distance','<p>Tap two points on the map to measure the distance.</p>')};
 function addBuildings(){if(buildings){if(map.getLayer('crusty-3d-buildings'))map.removeLayer('crusty-3d-buildings');buildings=false;setStatus('3D buildings off');return}try{const source=Object.keys(map.getStyle().sources).find(k=>map.getStyle().sources[k].type==='vector');if(!source)throw Error();map.addLayer({id:'crusty-3d-buildings',source,'source-layer':'building',type:'fill-extrusion',minzoom:14,paint:{'fill-extrusion-color':'#9aa9b4','fill-extrusion-height':['coalesce',['get','render_height'],['get','height'],8],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':0.82}});buildings=true;setStatus('3D building layer enabled · zoom in close')}catch(e){setStatus('3D buildings unavailable in this map style')}}
@@ -69,7 +70,57 @@ function savePlace(){const c=map.getCenter(),name=prompt('Name this saved place:
 function savedPlaces(){const arr=JSON.parse(localStorage.getItem('crustySaved')||'[]');showWidget('★ Saved places','');if(!arr.length){widgetContent.textContent='No saved places yet. Move the map to a place and choose Save this place.';return}arr.forEach((p,i)=>{const el=document.createElement('div');el.className='saved-item';el.textContent=p.name+' · '+p.lat.toFixed(3)+', '+p.lon.toFixed(3);el.onclick=()=>{map.flyTo({center:[p.lon,p.lat],zoom:15});addMarker(p.lon,p.lat,p.name)};widgetContent.append(el);const del=document.createElement('button');del.textContent='Remove';del.onclick=()=>{arr.splice(i,1);localStorage.setItem('crustySaved',JSON.stringify(arr));savedPlaces()};widgetContent.append(del)})}
 function streetView(){const c=map.getCenter();showWidget('📷 Street-level imagery','<p>Panoramax provides community-contributed street-level photos where coverage exists.</p><p>Coverage is not available everywhere and may be sparse.</p><button id="openPan">Open Panoramax</button>');$('openPan').onclick=()=>window.open('https://panoramax.xyz/','_blank','noopener')}
 function clearOverlays(){['crusty-radar','crusty-3d-buildings','us-state-lines'].forEach(id=>{if(map.getLayer(id))map.removeLayer(id)});['crusty-radar'].forEach(id=>{if(map.getSource(id))map.removeSource(id)});clearMarkers();setStatus('Temporary overlays and markers cleared')}
-const actions={globe:()=>{map.setProjection({type:'globe'});map.easeTo({pitch:0});setStatus('3D globe view')},flat:()=>{map.setProjection({type:'mercator'});map.easeTo({pitch:0});setStatus('Flat map view')},terrain:toggleTerrain,buildings:addBuildings,satellite:toggleSatellite,dark:()=>{map.setStyle('https://tiles.openfreemap.org/styles/dark');setStatus('Dark map style loading')},states:toggleStates,weather:()=>loadWeather(map.getCenter().lat,map.getCenter().lng),radar:radarToggle,earthquakes,iss:trackISS,wiki,street:streetView,nearby,measure:()=>window.resetMeasure(),save:savePlace,saved:savedPlaces,clear:clearOverlays};
+
+function setMaptoolkitStyle(style){
+ map.setStyle('https://styles.maptoolkit.org/'+style+'.json');
+ map.once('style.load',()=>{satellite=false;terrain=false;buildings=false;states=false;radar=false;setStatus('Maptoolkit '+style+' style loaded · © Maptoolkit © OpenStreetMap')});
+}
+function enableGoogle3D(){
+ const key=prompt('Enter your Google Maps Platform API key for Photorealistic 3D Tiles. It is used only in this browser session.');
+ if(!key)return;
+ if(!window.Cesium){const sc=document.createElement('script');sc.src='https://ajax.googleapis.com/ajax/libs/cesiumjs/1.105/Build/Cesium/Cesium.js';sc.onload=()=>startCesium(key);sc.onerror=()=>setStatus('CesiumJS could not load');document.head.append(sc);}else startCesium(key);
+}
+function startCesium(key){
+ try{
+  document.getElementById('map').style.display='none';document.getElementById('cesiumContainer').classList.add('active');google3dActive=true;
+  if(cesiumViewer){cesiumViewer.destroy();cesiumViewer=null;}
+  cesiumViewer=new Cesium.Viewer('cesiumContainer',{imageryProvider:false,baseLayerPicker:false,requestRenderMode:true,animation:false,timeline:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false});
+  cesiumViewer.scene.globe.show=false;
+  const tileset=new Cesium.Cesium3DTileset({url:'https://tile.googleapis.com/v1/3dtiles/root.json?key='+encodeURIComponent(key),showCreditsOnScreen:true});
+  cesiumViewer.scene.primitives.add(tileset);
+  const c=map.getCenter();cesiumViewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(c.lng,c.lat,1700),orientation:{heading:0,pitch:-0.55,roll:0}});
+  setStatus('Google Photorealistic 3D Tiles enabled. Google attribution is shown in the 3D view.');
+ }catch(e){google3dActive=false;document.getElementById('cesiumContainer').classList.remove('active');document.getElementById('map').style.display='block';setStatus('Could not start Google 3D Tiles: '+e.message);}
+}
+function safeRows(tags){
+ const fields=['addr:housenumber','addr:street','addr:city','addr:state','addr:postcode','phone','contact:phone','website','contact:website','opening_hours','cuisine','operator','brand','building','shop','amenity','tourism','historic','wheelchair'];
+ return fields.filter(k=>tags[k]).map(k=>({label:k.replace('addr:','').replaceAll('_',' '),value:tags[k]}));
+}
+async function openBuildingDetails(feature,point){
+ const props=feature.properties||{};let tags={...props};const card=document.getElementById('placeCard'),body=document.getElementById('placeBody');
+ card.classList.add('open');document.getElementById('placeName').textContent=props.name||props['name:en']||'Building details';document.getElementById('placeSub').textContent='Loading open map information…';body.innerHTML='<p>Looking up address, contact information and community photos…</p>';
+ try{
+  const q='[out:json][timeout:15];(node(around:35,'+point.lat+','+point.lng+')[name];way(around:35,'+point.lat+','+point.lng+')[name];relation(around:35,'+point.lat+','+point.lng+')[name];);out center tags 30;';
+  const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});
+  if(r.ok){const d=await r.json();const found=(d.elements||[]).map(x=>({x,lat:x.lat??x.center?.lat,lon:x.lon??x.center?.lon})).filter(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lon)).sort((a,b)=>distance(point.lat,point.lng,a.lat,a.lon)-distance(point.lat,point.lng,b.lat,b.lon))[0];if(found&&distance(point.lat,point.lng,found.lat,found.lon)<0.04)tags={...tags,...found.x.tags};}
+ }catch(e){}
+ const name=tags.name||props.name||'Building';const address=[tags['addr:housenumber'],tags['addr:street'],tags['addr:city'],tags['addr:state'],tags['addr:postcode']].filter(Boolean).join(' ');
+ const phone=tags.phone||tags['contact:phone'];const site=tags.website||tags['contact:website'];let photo='';
+ try{const r=await fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+name+' '+(tags['addr:city']||''))+'&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*');const d=await r.json();const p=Object.values(d.query?.pages||{})[0];photo=p?.imageinfo?.[0]?.thumburl||p?.imageinfo?.[0]?.url||'';}catch(e){}
+ document.getElementById('placeName').textContent=name;document.getElementById('placeSub').textContent=address||[tags.amenity,tags.shop,tags.tourism,tags.building].filter(Boolean).join(' · ')||'OpenStreetMap feature';
+ body.innerHTML=(photo?'<img class="place-photo" src="'+escapeHTML(photo)+'" alt="Community photo of '+escapeHTML(name)+'">':'<p>No matching Wikimedia Commons photo found.</p>')+
+ '<div class="place-section">Place information</div>'+
+ (address?'<div class="place-row">📍 '+escapeHTML(address)+'</div>':'')+
+ (phone?'<div class="place-row">☎️ <a href="tel:'+escapeHTML(phone)+'">'+escapeHTML(phone)+'</a></div>':'')+
+ (site?'<div class="place-row">🌐 <a href="'+escapeHTML(site.startsWith('http')?site:'https://'+site)+'" target="_blank" rel="noopener">'+escapeHTML(site)+'</a></div>':'')+
+ safeRows(tags).map(x=>'<div class="place-row"><b>'+escapeHTML(x.label)+':</b> '+escapeHTML(x.value)+'</div>').join('')+
+ '<div class="place-section">Map location</div><div class="place-row">'+point.lat.toFixed(6)+', '+point.lng.toFixed(6)+'</div>'+
+ '<p>Information comes from OpenStreetMap tags and Wikimedia Commons. Photos, phone numbers and other details may be unavailable or outdated.</p>'+
+ '<p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+point.lat+'&mlon='+point.lng+'#map=19/'+point.lat+'/'+point.lng+'">Open in OpenStreetMap ↗</a></p>';
+}
+
+const actions={globe:()=>{document.getElementById('cesiumContainer').classList.remove('active');google3dActive=false;document.getElementById('map').style.display='block';map.setProjection({type:'globe'});map.easeTo({pitch:0});setStatus('3D globe view')},google3d:enableGoogle3D,maptoolkit:()=>setMaptoolkitStyle('maptoolkit'),maptoolkitdark:()=>setMaptoolkitStyle('dark'),maptoolkithike:()=>setMaptoolkitStyle('hiking'),flat:()=>{document.getElementById('cesiumContainer').classList.remove('active');google3dActive=false;document.getElementById('map').style.display='block';map.setProjection({type:'mercator'});map.easeTo({pitch:0});setStatus('Flat map view')},terrain:toggleTerrain,buildings:addBuildings,satellite:toggleSatellite,dark:()=>{map.setStyle('https://tiles.openfreemap.org/styles/dark');setStatus('Dark map style loading')},states:toggleStates,weather:()=>loadWeather(map.getCenter().lat,map.getCenter().lng),radar:radarToggle,earthquakes,iss:trackISS,wiki,street:streetView,nearby,measure:()=>window.resetMeasure(),save:savePlace,saved:savedPlaces,clear:clearOverlays};
+document.getElementById('placeClose').onclick=()=>document.getElementById('placeCard').classList.remove('open');
 drawer.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const action=b.dataset.action;toggleDrawer(false);actions[action]?.()});
 </script>
 </body></html>
