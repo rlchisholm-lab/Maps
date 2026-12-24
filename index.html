@@ -139,6 +139,7 @@ function addBuildings(){
   buildings=true;
  }catch(e){console.warn('3D buildings:',e);setStatus('Building data unavailable at this zoom')}
 }
+map.on('style.load',()=>{try{installTerrainSources();if(map.getProjection()?.type==='globe')addBuildings()}catch(e){console.warn('Restoring map overlays after style change:',e)}});
 async function toggleSatellite(){satellite=!satellite;if(satellite){if(!map.getSource('crusty-satellite'))map.addSource('crusty-satellite',{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Imagery © Esri and contributors'});if(!map.getLayer('crusty-satellite'))map.addLayer({id:'crusty-satellite',type:'raster',source:'crusty-satellite'});map.setLayoutProperty('crusty-satellite','visibility','visible');setStatus('Satellite imagery enabled')}else if(map.getLayer('crusty-satellite')){map.setLayoutProperty('crusty-satellite','visibility','none');setStatus('Standard map enabled')}}
 function installTerrainSources(){try{if(!map.getSource('crusty-dem'))map.addSource('crusty-dem',{type:'raster-dem',url:'https://tiles.mapterhorn.com/tilejson.json',tileSize:256});if(!map.getSource('crusty-hillshade-dem'))map.addSource('crusty-hillshade-dem',{type:'raster-dem',url:'https://tiles.mapterhorn.com/tilejson.json',tileSize:256});if(!map.getLayer('crusty-hillshade'))map.addLayer({id:'crusty-hillshade',type:'hillshade',source:'crusty-hillshade-dem',layout:{visibility:'visible'},paint:{'hillshade-shadow-color':'#473B24','hillshade-exaggeration':0.35,'hillshade-opacity':0.45}})}catch(e){console.warn('Terrain source setup:',e)}}
 function toggleTerrain(){terrain=!terrain;try{installTerrainSources();if(terrain){map.setTerrain({source:'crusty-dem',exaggeration:1});map.easeTo({pitch:70});setStatus('3D terrain + hillshade enabled · MapTiler Mapterhorn DEM')}else{map.setTerrain(null);map.easeTo({pitch:0});setStatus('3D terrain disabled')}}catch(e){setStatus('Terrain tiles are temporarily unavailable')}}
@@ -155,7 +156,7 @@ function clearOverlays(){['crusty-radar','crusty-3d-buildings','us-state-lines']
 
 function setMaptoolkitStyle(style){
  map.setStyle('https://styles.maptoolkit.org/'+style+'.json');
- map.once('style.load',()=>{satellite=false;terrain=false;buildings=false;states=false;radar=false;setStatus('Maptoolkit '+style+' style loaded · © Maptoolkit © OpenStreetMap')});
+ map.once('style.load',()=>{satellite=false;terrain=false;buildings=false;states=false;radar=false;try{installTerrainSources();if(map.getProjection()?.type==='globe')addBuildings()}catch(e){console.warn('Map style restoration:',e)}setStatus('Maptoolkit '+style+' style loaded · © Maptoolkit © OpenStreetMap')});
 }
 function safeRows(tags){
  const fields=['addr:housenumber','addr:street','addr:city','addr:state','addr:postcode','phone','contact:phone','website','contact:website','opening_hours','cuisine','operator','brand','building','shop','amenity','tourism','historic','wheelchair'];
@@ -196,7 +197,7 @@ const actions={
   }else{map.setTerrain(null);terrain=false;map.setProjection('mercator');map.easeTo({pitch:0,bearing:0,duration:700});setStatus('Standard map')}
  },
  flat:()=>{map.setTerrain(null);terrain=false;map.setProjection('mercator');map.easeTo({pitch:0,bearing:0,duration:700});setStatus('Standard map')},
- satellite:toggleSatellite,states:toggleStates,weather:()=>loadWeather(map.getCenter().lat,map.getCenter().lng),radar:radarToggle,earthquakes,iss:trackISS,wiki,street:streetView,nearby,measure:()=>window.resetMeasure(),save:savePlace,saved:savedPlaces,clear:clearOverlays
+ satellite:toggleSatellite,roof:openRoofModeller,states:toggleStates,weather:()=>loadWeather(map.getCenter().lat,map.getCenter().lng),radar:radarToggle,earthquakes,iss:trackISS,wiki,street:streetView,nearby,measure:()=>window.resetMeasure(),save:savePlace,saved:savedPlaces,clear:clearOverlays
 }
 document.getElementById('placeClose').onclick=()=>document.getElementById('placeCard').classList.remove('open');
 drawer.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const action=b.dataset.action;toggleDrawer(false);actions[action]?.()});
