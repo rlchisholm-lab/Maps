@@ -183,6 +183,7 @@ async function openBuildingDetails(feature,point){
  '<p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+point.lat+'&mlon='+point.lng+'#map=19/'+point.lat+'/'+point.lng+'">Open in OpenStreetMap ↗</a></p>';
 }
 
+function openRoofModeller(){if(window.openRoofModeller)window.openRoofModeller();else setStatus('3D modeller is still loading. Try again in a moment.')}
 const actions={
  globe:()=>{
   const globeOn=map.getProjection()?.type!=='globe';
@@ -199,9 +200,10 @@ document.getElementById('placeClose').onclick=()=>document.getElementById('place
 drawer.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const action=b.dataset.action;toggleDrawer(false);actions[action]?.()});
 </script>
 
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.180.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.180.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'https://unpkg.com/three@0.180.0/build/three.module.js';
-import { OrbitControls } from 'https://unpkg.com/three@0.180.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const roofEl=id=>document.getElementById(id);
 const modal=roofEl('roofModal'),trace=roofEl('roofTrace'),ctx=trace.getContext('2d'),preview=roofEl('roofPreview');
 let roofImage=null,roofPoints=[],roofScene=null,roofCamera=null,roofRenderer=null,roofControls=null,roofBuilding=null,roofFrame=0,roofFit=null;
