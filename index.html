@@ -84,8 +84,8 @@ if(!window.maplibregl){status.textContent='Map library failed to load. Check you
 const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-92.54,47.46],zoom:6,projection:'mercator',maxPitch:85,antialias:true,attributionControl:true});
 let didFallbackStyle=false;
 map.on('error',e=>{const message=e?.error?.message||'Map data could not be loaded';console.warn('Map loading issue:',message);if(!didFallbackStyle&&/style|sprite|glyph|tile/i.test(message)){didFallbackStyle=true;setStatus('Main map style unavailable. Trying backup map…');map.setStyle('https://demotiles.maplibre.org/style.json')}else if(!map.loaded())setStatus('Map is having trouble loading. Check your internet connection and refresh.')});
-map.addControl(new maplibregl.NavigationControl({showCompass:true}),'bottom-right');
-map.on('load',()=>{status.textContent=didFallbackStyle?'Backup map loaded':'Ready';installTerrainSources();map.easeTo({pitch:0,bearing:0,duration:0});if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{userCoords={lat:p.coords.latitude,lon:p.coords.longitude}},()=>{}, {enableHighAccuracy:false,timeout:4500,maximumAge:600000})});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true,showZoom:true,showCompass:true}),'bottom-right');
+map.on('load',()=>{status.textContent=didFallbackStyle?'Backup map loaded':'Ready';installTerrainSources();try{map.addControl(new maplibregl.TerrainControl({source:'crusty-dem',exaggeration:1}),'bottom-right')}catch(e){console.warn('Terrain control unavailable:',e)}map.easeTo({pitch:0,bearing:0,duration:0});if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{userCoords={lat:p.coords.latitude,lon:p.coords.longitude}},()=>{}, {enableHighAccuracy:false,timeout:4500,maximumAge:600000})});
 let markers=[],overlays=[],measureMode=false,measurePoints=[],satellite=false,terrain=false,buildings=false,states=false,radar=false,issTimer=null,issMarker=null,userCoords=null,searchAbort=null,lastWeatherRequest=0;
 function clearMarkers(){markers.forEach(m=>m.remove());markers=[]}
 function addMarker(lng,lat,title,color='#d9f36a'){const m=new maplibregl.Marker({color}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:24}).setText(title||'Place')).addTo(map);markers.push(m);return m}
@@ -134,7 +134,7 @@ function addBuildings(){
   if(!map.getSource('crusty-openfreemap'))map.addSource('crusty-openfreemap',{type:'vector',url:'https://tiles.openfreemap.org/planet'});
   if(!map.getLayer('crusty-3d-buildings')){
    const layers=map.getStyle().layers||[],labelLayer=layers.find(l=>l.type==='symbol'&&l.layout&&l.layout['text-field'])?.id;
-   map.addLayer({id:'crusty-3d-buildings',source:'crusty-openfreemap','source-layer':'building',type:'fill-extrusion',minzoom:14,filter:['!=',['get','hide_3d'],true],paint:{'fill-extrusion-color':['coalesce',['get','colour'],['interpolate',['linear'],['coalesce',['get','render_height'],0],0,'#d8dce0',30,'#b7c4cc',100,'#879aa7',250,'#667b89']],'fill-extrusion-height':['interpolate',['linear'],['zoom'],14,0,16,['coalesce',['get','render_height'],0]],'fill-extrusion-base':['interpolate',['linear'],['zoom'],14,0,16,['coalesce',['get','render_min_height'],0]],'fill-extrusion-opacity':0.98,'fill-extrusion-vertical-gradient':true}},labelLayer);
+   map.addLayer({id:'crusty-3d-buildings',source:'crusty-openfreemap','source-layer':'building',type:'fill-extrusion',minzoom:15,filter:['all',['!=',['get','hide_3d'],true],['has','render_height']],paint:{'fill-extrusion-color':['coalesce',['get','colour'],['interpolate',['linear'],['coalesce',['get','render_height'],0],0,'#d8dce0',30,'#b7c4cc',100,'#879aa7',250,'#667b89']],'fill-extrusion-height':['interpolate',['linear'],['zoom'],15,0,15.05,['coalesce',['get','render_height'],0]],'fill-extrusion-base':['interpolate',['linear'],['zoom'],15,0,15.05,['coalesce',['get','render_min_height'],0]],'fill-extrusion-opacity':0.98,'fill-extrusion-vertical-gradient':true}},labelLayer);
   }
   buildings=true;
  }catch(e){console.warn('3D buildings:',e);setStatus('Building data unavailable at this zoom')}
@@ -185,7 +185,7 @@ async function openBuildingDetails(feature,point){
 }
 
 function openRoofModeller(){if(window.openRoofModeller)window.openRoofModeller();else setStatus('3D modeller is still loading. Try again in a moment.')}
-map.addControl(new maplibregl.TerrainControl({source:'crusty-dem',exaggeration:1}),'bottom-right');
+
 const actions={
  globe:()=>{
   const globeOn=map.getProjection()?.type!=='globe';
