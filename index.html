@@ -46,7 +46,7 @@ body{background:#fff;color:#202124}
 <nav class="drawer" id="drawer">
 <h3>Crusty Maps tools</h3>
 <div class="group-label">Map view</div>
-<button data-action="globe">🌐 3D globe</button><button data-action="buildings">🏙️ OpenStreetMap 3D buildings</button><button data-action="maptoolkit">🗺️ Maptoolkit street style</button><button data-action="maptoolkitdark">🌙 Maptoolkit dark style</button><button data-action="maptoolkithike">🥾 Maptoolkit hiking style</button><button data-action="flat">🗺️ Flat map</button><button data-action="terrain">⛰️ 3D terrain</button><button data-action="satellite">🛰️ Satellite imagery</button><button data-action="dark">🌙 Dark map style</button><button data-action="states">🇺🇸 State borders</button>
+<button data-action="globe">🌐 3D globe + terrain + buildings</button><button data-action="flat">🗺️ Standard map</button><button data-action="satellite">🛰️ Satellite imagery</button><button data-action="states">🇺🇸 State borders</button>
 <div class="group-label">Explore</div>
 <button data-action="weather">☁️ Weather forecast</button><button data-action="radar">🌧️ Weather radar</button><button data-action="earthquakes">🌎 Earthquakes · past day</button><button data-action="iss">🛰️ Track the ISS</button><button data-action="wiki">📚 Nearby landmarks</button><button data-action="street">📷 Street-level imagery</button><button data-action="nearby">⌖ Nearby places</button>
 <div class="group-label">Personal tools</div>
@@ -56,7 +56,7 @@ body{background:#fff;color:#202124}
 <div class="tools"><button class="tool" id="loc" title="My location">◎</button><button class="tool" id="zoomIn">＋</button><button class="tool" id="zoomOut">－</button><button class="tool" id="compass">⟳</button></div>
 <div class="results" id="results"></div>
 <section class="widget" id="widget"><h3 id="widget-title">☁️ Local weather</h3><div id="widget-content"><p>Tap the map, search for a place, or use your location to load the National Weather Service forecast.</p></div></section>
-<section class="panel"><h3>Explore the world</h3><p>Search, switch map modes, explore live data, or open the menu for more tools.</p><p class="status" id="status">Ready · OpenStreetMap data</p></section>
+<section class="panel"><p class="status" id="status">Ready</p></section>
 <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.js'"></script>
 <script>
 const $=id=>document.getElementById(id),status=$('status'),results=$('results'),drawer=$('drawer'),widget=$('widget'),widgetTitle=$('widget-title'),widgetContent=$('widget-content');
@@ -65,8 +65,8 @@ const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.o
 let didFallbackStyle=false;
 map.on('error',e=>{const message=e?.error?.message||'Map data could not be loaded';console.warn('Map loading issue:',message);if(!didFallbackStyle&&/style|sprite|glyph|tile/i.test(message)){didFallbackStyle=true;setStatus('Main map style unavailable. Trying backup map…');map.setStyle('https://demotiles.maplibre.org/style.json')}else if(!map.loaded())setStatus('Map is having trouble loading. Check your internet connection and refresh.')});
 map.addControl(new maplibregl.NavigationControl({showCompass:true}),'bottom-right');
-map.on('load',()=>{status.textContent=didFallbackStyle?'Backup map loaded':'Ready';map.easeTo({pitch:0,bearing:0,duration:0})});
-let markers=[],overlays=[],measureMode=false,measurePoints=[],satellite=false,terrain=false,buildings=false,states=false,radar=false,issTimer=null,issMarker=null;
+map.on('load',()=>{status.textContent=didFallbackStyle?'Backup map loaded':'Ready';map.easeTo({pitch:0,bearing:0,duration:0});if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{userCoords={lat:p.coords.latitude,lon:p.coords.longitude}},()=>{}, {enableHighAccuracy:false,timeout:4500,maximumAge:600000})});
+let markers=[],overlays=[],measureMode=false,measurePoints=[],satellite=false,terrain=false,buildings=false,states=false,radar=false,issTimer=null,issMarker=null,userCoords=null,searchAbort=null,lastWeatherRequest=0;
 function clearMarkers(){markers.forEach(m=>m.remove());markers=[]}
 function addMarker(lng,lat,title,color='#d9f36a'){const m=new maplibregl.Marker({color}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:24}).setText(title||'Place')).addTo(map);markers.push(m);return m}
 function showWidget(title,html){widgetTitle.textContent=title;widgetContent.innerHTML=html;widget.classList.add('open')}
