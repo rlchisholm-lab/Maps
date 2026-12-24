@@ -52,7 +52,7 @@ body{background:#fff;color:#202124}
 <button data-action="globe">🌐 3D globe + terrain + buildings</button><button data-action="flat">🗺️ Standard map</button><button data-action="satellite">🛰️ Satellite imagery</button><button data-action="states">🇺🇸 State borders</button>
 <div class="group-label">Explore</div>
 <button data-action="weather">☁️ Weather forecast</button><button data-action="radar">🌧️ Weather radar</button><button data-action="earthquakes">🌎 Earthquakes · past day</button><button data-action="iss">🛰️ Track the ISS</button><button data-action="wiki">📚 Nearby landmarks</button><button data-action="street">📷 Street-level imagery</button><button data-action="nearby">⌖ Nearby places</button>
-<div class="group-label">Personal tools</div><button data-action="roof">🏠 Satellite image → 3D roof modeller</button>
+<div class="group-label">Personal tools</div><button data-action="buildingEdit">🏠 Edit a building already on the map</button>
 <button data-action="measure">📏 Measure distance</button><button data-action="save">☆ Save this place</button><button data-action="saved">★ Saved places</button><button data-action="clear">✕ Clear map overlays</button>
 <p class="muted">Open data and third-party map services. Coverage varies by feature and location.</p>
 </nav>
@@ -61,6 +61,16 @@ body{background:#fff;color:#202124}
 <section class="widget" id="widget"><h3 id="widget-title">☁️ Local weather</h3><div id="widget-content"><p>Tap the map, search for a place, or use your location to load the National Weather Service forecast.</p></div></section>
 <section class="panel"><p class="status" id="status">Ready</p></section>
 
+<section id="buildingEditor" style="display:none;position:absolute;z-index:25;right:12px;top:72px;width:min(330px,calc(100% - 24px));max-height:calc(100vh - 90px);overflow:auto;background:#fff;color:#202124;border:1px solid #dadce0;border-radius:14px;padding:15px;box-shadow:0 4px 18px #0003">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:16px">Edit existing building</b><button id="buildingEditorClose" style="border:0;background:#f1f3f4;border-radius:8px;padding:7px 10px">✕</button></div>
+ <p id="buildingEditorName" style="font-size:12px;color:#5f6368">Selected map building</p>
+ <p style="font-size:12px">This edits the selected building footprint already supplied by the map. It does not create a separate model.</p>
+ <label style="display:flex;justify-content:space-between;font-size:12px;margin:14px 0 5px">Building height <b id="buildingHeightLabel">12 m</b></label><input id="buildingHeight" type="range" min="3" max="120" value="12" style="width:100%">
+ <label style="display:flex;justify-content:space-between;font-size:12px;margin:14px 0 5px">Building color</label><input id="buildingColor" type="color" value="#aeb8c2" style="width:100%;height:38px">
+ <button id="buildingApply" style="background:#1a73e8;color:#fff;border:0;border-radius:8px;padding:10px 13px;margin-top:12px;font-weight:700;width:100%">Apply to selected building</button>
+ <button id="buildingReset" style="background:#f1f3f4;color:#202124;border:0;border-radius:8px;padding:9px 13px;margin-top:7px;width:100%">Remove edits</button>
+ <p style="font-size:11px;color:#5f6368;line-height:1.4">Edits are a local visual preview for this session. The underlying OpenStreetMap building data is not changed.</p>
+</section>
 <div class="roof-modal" id="roofModal">
  <aside class="roof-side">
   <h2>🏠 3D Roof Modeller</h2>
@@ -126,7 +136,7 @@ async function loadWeather(lat,lon){
   widgetContent.innerHTML=html+'<p class="muted">Worldwide forecast · Open-Meteo</p>';
  }catch(e){if(requestId===lastWeatherRequest)showWidget('☁️ Weather forecast','<p>'+escapeHTML(e.message)+'</p>')}
 }
-map.on('click',e=>{const hits=map.queryRenderedFeatures(e.point).filter(f=>f.geometry&&(f.geometry.type==='Polygon'||f.geometry.type==='MultiPolygon')).filter(f=>/building|structure/i.test((f.layer.id||'')+' '+(f.layer['source-layer']||'')));if(hits.length){openBuildingDetails(hits[0],e.lngLat);return}if(measureMode){measurePoints.push([e.lngLat.lng,e.lngLat.lat]);addMarker(e.lngLat.lng,e.lngLat.lat,'Measure point '+measurePoints.length,'#ffcf5a');if(measurePoints.length===2){const km=distance(measurePoints[0][1],measurePoints[0][0],measurePoints[1][1],measurePoints[1][0]);showWidget('📏 Distance measured','<p class="weather-temp">'+km.toFixed(2)+' km</p><p>'+ (km*0.621371).toFixed(2)+' miles</p><button onclick="window.resetMeasure()">Measure again</button>');measureMode=false;measurePoints=[]}}});
+map.on('click',e=>{const hits=map.queryRenderedFeatures(e.point).filter(f=>f.geometry&&(f.geometry.type==='Polygon'||f.geometry.type==='MultiPolygon')).filter(f=>/building|structure/i.test((f.layer.id||'')+' '+(f.layer['source-layer']||'')));if(hits.length){openBuildingDetails(hits[0],e.lngLat);selectExistingBuilding(hits[0]);return}if(measureMode){measurePoints.push([e.lngLat.lng,e.lngLat.lat]);addMarker(e.lngLat.lng,e.lngLat.lat,'Measure point '+measurePoints.length,'#ffcf5a');if(measurePoints.length===2){const km=distance(measurePoints[0][1],measurePoints[0][0],measurePoints[1][1],measurePoints[1][0]);showWidget('📏 Distance measured','<p class="weather-temp">'+km.toFixed(2)+' km</p><p>'+ (km*0.621371).toFixed(2)+' miles</p><button onclick="window.resetMeasure()">Measure again</button>');measureMode=false;measurePoints=[]}}});
 function distance(a,b,c,d){const r=Math.PI/180,dl=(c-a)*r,dn=(d-b)*r,x=Math.sin(dl/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 window.resetMeasure=()=>{measureMode=true;measurePoints=[];showWidget('📏 Measure distance','<p>Tap two points on the map to measure the distance.</p>')};
 function addBuildings(){
@@ -185,9 +195,46 @@ async function openBuildingDetails(feature,point){
  '<p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+point.lat+'&mlon='+point.lng+'#map=19/'+point.lat+'/'+point.lng+'">Open in OpenStreetMap ↗</a></p>';
 }
 
+
+let selectedBuildingFeature=null;
+function selectExistingBuilding(feature){
+ selectedBuildingFeature=feature;
+ const props=feature.properties||{};
+ const editor=$('buildingEditor');
+ $('buildingEditorName').textContent=props.name||props['name:en']||'Selected building footprint';
+ const current=Number(props.render_height||props.height||12);
+ $('buildingHeight').value=Math.max(3,Math.min(120,current));
+ $('buildingHeightLabel').textContent=Math.round($('buildingHeight').value)+' m';
+ $('buildingColor').value=/^#[0-9a-f]{6}$/i.test(props.colour||'')?props.colour:'#aeb8c2';
+ editor.style.display='block';
+ setStatus('Selected existing building · adjust its 3D appearance');
+}
+function applyBuildingEdit(){
+ if(!selectedBuildingFeature?.geometry){setStatus('Select a building footprint first');return}
+ const feature={type:'Feature',geometry:selectedBuildingFeature.geometry,properties:{height:Number($('buildingHeight').value),color:$('buildingColor').value}};
+ const data={type:'FeatureCollection',features:[feature]};
+ if(!map.getSource('crusty-building-edit'))map.addSource('crusty-building-edit',{type:'geojson',data});
+ else map.getSource('crusty-building-edit').setData(data);
+ if(!map.getLayer('crusty-building-edit-extrusion'))map.addLayer({id:'crusty-building-edit-extrusion',type:'fill-extrusion',source:'crusty-building-edit',paint:{'fill-extrusion-color':['get','color'],'fill-extrusion-height':['get','height'],'fill-extrusion-base':0,'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':false}});
+ else{
+  map.setPaintProperty('crusty-building-edit-extrusion','fill-extrusion-color',['get','color']);
+  map.setPaintProperty('crusty-building-edit-extrusion','fill-extrusion-height',['get','height']);
+ }
+ setStatus('Updated the selected building footprint in 3D');
+}
+$('buildingHeight').addEventListener('input',()=>{$('buildingHeightLabel').textContent=$('buildingHeight').value+' m'});
+$('buildingApply').addEventListener('click',applyBuildingEdit);
+$('buildingEditorClose').addEventListener('click',()=>{$('buildingEditor').style.display='none'});
+$('buildingReset').addEventListener('click',()=>{
+ if(map.getLayer('crusty-building-edit-extrusion'))map.removeLayer('crusty-building-edit-extrusion');
+ if(map.getSource('crusty-building-edit'))map.removeSource('crusty-building-edit');
+ selectedBuildingFeature=null;$('buildingEditor').style.display='none';setStatus('Building preview edits removed');
+});
+
 function openRoofModeller(){if(window.openRoofModeller)window.openRoofModeller();else setStatus('3D modeller is still loading. Try again in a moment.')}
 
 const actions={
+ buildingEdit:()=>{setStatus('Click a building footprint on the map to edit it')},
  globe:()=>{
   const globeOn=map.getProjection()?.type!=='globe';
   if(globeOn){
